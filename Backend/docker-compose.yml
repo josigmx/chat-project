@@ -1,0 +1,32 @@
+# MySQL for the chat project
+# Run:   docker compose up -d
+# Stop:  docker compose stop
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: chat_mysql
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: chat_db
+      MYSQL_USER: chatuser
+      MYSQL_PASSWORD: chat_password
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - chat_mysql_data:/var/lib/mysql
+      # runs only on the first start, when the volume is empty
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  chat_mysql_data:

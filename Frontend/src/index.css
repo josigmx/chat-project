@@ -1,0 +1,242 @@
+/* ===== General ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #2c3e50;
+  --navy-dark: #1a252f;
+  --orange: #e67e22;
+  --orange-light: #fdf0e3;
+  --red: #e74c3c;
+  --gray-bg: #f4f6f9;
+  --border: #dde3ea;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--gray-bg);
+  color: #333;
+  line-height: 1.5;
+}
+
+h1 {
+  color: var(--navy);
+}
+
+a {
+  color: var(--orange);
+  font-weight: bold;
+}
+
+/* ===== Navigation ===== */
+.navbar {
+  background-color: var(--navy);
+  padding: 14px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo {
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1.15em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background-color: #ffffff;
+  color: var(--navy);
+}
+
+/* ===== Page ===== */
+.page {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.page > h1 {
+  margin-bottom: 20px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.status {
+  text-align: center;
+  color: #555;
+  margin: 20px 0;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s, opacity 0.3s;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn-primary {
+  background-color: var(--navy);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--navy-dark);
+}
+
+.btn-light {
+  background-color: #e3e8ef;
+  color: var(--navy);
+}
+
+.btn-light:hover:not(:disabled) {
+  background-color: #d2d9e3;
+}
+
+/* ===== Chat ===== */
+.chat-box {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  height: 55vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message-row {
+  display: flex;
+}
+
+/* the user on the right, the chat on the left */
+.message-row.user {
+  justify-content: flex-end;
+}
+
+.message-row.assistant {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-row.user .message-bubble {
+  background-color: var(--navy);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.message-row.assistant .message-bubble {
+  background-color: var(--orange-light);
+  border-bottom-left-radius: 4px;
+}
+
+.message-author {
+  display: block;
+  font-size: 0.75em;
+  font-weight: bold;
+  opacity: 0.75;
+  margin-bottom: 2px;
+}
+
+.typing {
+  color: #777;
+  font-style: italic;
+}
+
+.chat-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.chat-input {
+  flex-grow: 1;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1em;
+  font-family: inherit;
+}
+
+.chat-input:focus {
+  outline: 2px solid var(--navy);
+  border-color: transparent;
+}
+
+.form-error {
+  background-color: #fdecea;
+  color: var(--red);
+  font-weight: bold;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+/* ===== About ===== */
+.about-card {
+  background-color: #ffffff;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.about-card h3 {
+  color: var(--navy);
+  margin: 18px 0 8px;
+}
+
+.about-card h3:first-child {
+  margin-top: 0;
+}
+
+.about-card ul {
+  margin-left: 22px;
+}
+
+/* ===== Small screens ===== */
+@media (max-width: 700px) {
+  .message-bubble {
+    max-width: 90%;
+  }
+}
